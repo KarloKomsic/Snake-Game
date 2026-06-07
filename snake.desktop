@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Snake Game
+Comment=Classic Snake game built with Python and Tkinter
+Exec=snake
+Icon=snake
+Categories=Game;Arcade;
+Terminal=false

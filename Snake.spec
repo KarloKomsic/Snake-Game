@@ -1,10 +1,22 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 
+import os
+import sys
+
+
+python_lib = os.path.dirname(os.__file__)
+
+tcl_libs = []
+for lib in ["libtcl9.0.so", "libtcl9tk9.0.so"]:
+    path = os.path.join(python_lib, os.pardir, lib)
+    if os.path.exists(path):
+        tcl_libs.append((path, "."))
+
 a = Analysis(
     ['Snake.py'],
     pathex=[],
-    binaries=[],
+    binaries=tcl_libs,
     datas=[],
     hiddenimports=[],
     hookspath=[],
@@ -26,7 +38,7 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=True,
+    console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
